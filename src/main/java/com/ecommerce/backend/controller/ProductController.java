@@ -18,10 +18,15 @@ public class ProductController {
     private ProductRepository productRepository;
 
     // GET all products
-    @GetMapping
-    public ResponseEntity<List<Product>> getAllProducts() {
-        List<Product> products = productRepository.findAll();
-        return ResponseEntity.ok(products);
+   @GetMapping
+   public ResponseEntity<?> getAllProducts() {
+       try {
+           List<Product> products = productRepository.findAll();
+           return ResponseEntity.ok(products);
+        } catch (Exception e) {
+            e.printStackTrace(); // Logs to Render console
+            return ResponseEntity.status(500).body("Error fetching products: " + e.getMessage());
+        }
     }
 
     // POST a new product
